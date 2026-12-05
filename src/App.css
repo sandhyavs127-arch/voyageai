@@ -1,0 +1,270 @@
+
+.app {
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  color: #ffffff;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(5, 7, 12, 0.82),
+      rgba(5, 7, 12, 0.48),
+      rgba(5, 7, 12, 0.72)
+    ),
+    linear-gradient(
+      180deg,
+      rgba(5, 7, 12, 0.25),
+      rgba(5, 7, 12, 0.45),
+      rgba(5, 7, 12, 0.88)
+    ),
+    url("/mountain-bg.png");
+
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* NAVBAR */
+
+.navbar {
+  width: 100%;
+  height: 85px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 2;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #ffffff;
+}
+
+.logo span {
+  color: #d9ad61;
+}
+
+.language {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(217, 173, 97, 0.4);
+  color: #ffffff;
+  padding: 11px 18px;
+  border-radius: 25px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+  width: min(1100px, 88%);
+  margin: 65px auto 0;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.tag {
+  color: #d9ad61;
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 5vw, 64px);
+  line-height: 1.18;
+  font-weight: 600;
+  letter-spacing: -1.5px;
+  margin: 0;
+  color: #ffffff;
+}
+
+.hero h1 span {
+  color: #d9ad61;
+}
+
+.description {
+  max-width: 610px;
+  margin: 22px auto 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* VOICE SECTION */
+
+.voice-section {
+  margin: 48px auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.voice-prompt {
+  color: #d9ad61;
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+.mic-button {
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 224, 168, 0.8);
+  background: linear-gradient(145deg, #f2ce8d, #b9853e);
+  color: #17120b;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+
+  box-shadow:
+    0 0 25px rgba(217, 173, 97, 0.35),
+    0 0 65px rgba(217, 173, 97, 0.2);
+
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: micGlow 2.5s infinite ease-in-out;
+}
+
+.mic-button:hover {
+  transform: scale(1.07);
+  box-shadow:
+    0 0 35px rgba(217, 173, 97, 0.55),
+    0 0 85px rgba(217, 173, 97, 0.3);
+}
+
+.mic-icon {
+  width: 48px;
+  height: 48px;
+}
+
+.mic-button.listening {
+  animation: listeningPulse 1.2s infinite ease-in-out;
+}
+
+.voice-title {
+  color: #ffffff;
+  font-size: 25px;
+  font-weight: 500;
+  margin: 25px 0 8px;
+}
+
+.voice-subtitle {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 14px;
+  margin: 0;
+}
+
+.voice-hint {
+  color: #d9ad61;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  margin-top: 20px;
+}
+
+/* ANIMATIONS */
+
+@keyframes micGlow {
+  0%, 100% {
+    box-shadow:
+      0 0 25px rgba(217, 173, 97, 0.35),
+      0 0 65px rgba(217, 173, 97, 0.2);
+  }
+
+  50% {
+    box-shadow:
+      0 0 38px rgba(217, 173, 97, 0.5),
+      0 0 85px rgba(217, 173, 97, 0.3);
+  }
+}
+
+@keyframes listeningPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+/* FOOTER */
+
+.footer {
+  width: 100%;
+  text-align: center;
+  margin-top: 55px;
+  padding: 20px 10px;
+  position: relative;
+  z-index: 1;
+}
+
+.footer p {
+  color: rgba(217, 173, 97, 0.85);
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0 5%;
+  }
+
+  .hero {
+    margin-top: 55px;
+  }
+
+  .hero h1 {
+    font-size: 40px;
+  }
+
+  .description {
+    font-size: 14px;
+  }
+
+  .voice-section {
+    margin-top: 40px;
+  }
+
+  .mic-button {
+    width: 125px;
+    height: 125px;
+  }
+
+  .footer {
+    margin-top: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  .tag {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .voice-title {
+    font-size: 22px;
+  }
+
+  .voice-subtitle {
+    max-width: 290px;
+    line-height: 1.6;
+  }
+}

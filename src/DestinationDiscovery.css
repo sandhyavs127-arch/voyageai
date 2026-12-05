@@ -1,0 +1,242 @@
+
+.discovery-page {
+  min-height: 100vh;
+  padding: 35px 7% 55px;
+  background: linear-gradient(135deg, #071426, #102139, #17283e);
+  color: #f5f5f5;
+  font-family: Arial, sans-serif;
+}
+
+.discovery-hero {
+  height: 350px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  margin-bottom: 45px;
+}
+
+.discovery-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.discovery-hero-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 45px;
+  background: linear-gradient(90deg, rgba(5, 17, 32, 0.9), rgba(5, 17, 32, 0.15));
+}
+
+.discovery-hero-overlay p,
+.discovery-eyebrow {
+  color: #e3bd77;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.discovery-hero-overlay h1 {
+  font-size: 42px;
+  margin: 12px 0;
+}
+
+.discovery-hero-overlay span {
+  max-width: 500px;
+  color: #e0e7ef;
+  line-height: 1.7;
+}
+
+.discovery-intro {
+  text-align: center;
+  margin: 45px 0;
+}
+
+.discovery-intro h2 {
+  font-size: 28px;
+  margin: 12px 0;
+}
+
+.discovery-intro > p:last-child {
+  color: #b8c4d5;
+  line-height: 1.7;
+}
+
+.discovery-section {
+  margin: 45px 0;
+}
+
+.discovery-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.discovery-section-heading p {
+  color: #d6ad60;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.discovery-section-heading h2 {
+  font-size: 24px;
+  margin: 0;
+}
+
+.discovery-section-heading > span {
+  color: #aab8ca;
+  font-size: 13px;
+}
+
+.discovery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.discovery-card {
+  overflow: hidden;
+  background: #182a40;
+  border: 1px solid #35465d;
+  border-radius: 15px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.discovery-card:hover {
+  transform: translateY(-5px);
+  border-color: #c99a4b;
+}
+
+.discovery-card img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+
+.discovery-card-content {
+  padding: 20px;
+}
+
+.discovery-card-content > span {
+  color: #e3bd77;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.discovery-card-content h3 {
+  font-size: 18px;
+  margin: 10px 0;
+}
+
+.discovery-card-content p {
+  color: #b8c4d5;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.discovery-note {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  margin-top: 45px;
+  padding: 25px;
+  background: #1b3048;
+  border: 1px solid #46566a;
+  border-radius: 14px;
+}
+
+.discovery-note > span {
+  color: #e3bd77;
+  font-size: 27px;
+}
+
+.discovery-note h3 {
+  margin: 0 0 8px;
+}
+
+.discovery-note p {
+  color: #b8c4d5;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.discovery-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 35px;
+}
+
+.discovery-actions button {
+  padding: 14px 23px;
+  border-radius: 9px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.discovery-back {
+  background: transparent;
+  border: 1px solid #b28c4c;
+  color: #f0c878;
+}
+
+.discovery-continue {
+  background: linear-gradient(135deg, #f0d18e, #c99a4b);
+  border: none;
+  color: #101b2b;
+}
+
+.discovery-actions button:hover {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 850px) {
+  .discovery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .discovery-hero-overlay h1 {
+    font-size: 34px;
+  }
+}
+
+@media (max-width: 550px) {
+  .discovery-page {
+    padding: 20px 5% 40px;
+  }
+
+  .discovery-hero {
+    height: 300px;
+  }
+
+  .discovery-hero-overlay {
+    padding: 25px;
+  }
+
+  .discovery-hero-overlay h1 {
+    font-size: 28px;
+  }
+
+  .discovery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .discovery-section-heading h2 {
+    font-size: 20px;
+  }
+
+  .discovery-actions {
+    flex-direction: column;
+  }
+
+  .discovery-actions button {
+    width: 100%;
+  }
+}

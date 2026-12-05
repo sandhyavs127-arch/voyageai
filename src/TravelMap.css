@@ -1,0 +1,277 @@
+
+.travel-map-page {
+  min-height: 100vh;
+  padding: 50px 7%;
+  background: linear-gradient(135deg, #071426, #102139, #17283e);
+  color: #f5f5f5;
+  font-family: Arial, sans-serif;
+}
+
+.travel-map-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.travel-map-header > p,
+.map-heading p,
+.route-stops-heading p {
+  color: #d6ad60;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.travel-map-header h1 {
+  font-size: 35px;
+  margin: 12px 0;
+}
+
+.travel-map-header > span {
+  color: #b8c4d5;
+}
+
+.route-summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  padding: 25px;
+  background: #182a40;
+  border: 1px solid #35465d;
+  border-radius: 15px;
+  margin-bottom: 30px;
+}
+
+.route-location {
+  text-align: center;
+}
+
+.route-location span {
+  color: #aab8ca;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.route-location h2 {
+  color: #f0c878;
+  font-size: 20px;
+  margin: 10px 0 0;
+}
+
+.route-connector {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #f0c878;
+}
+
+.route-connector div {
+  width: 35px;
+  height: 1px;
+  background: #b28c4c;
+}
+
+.map-container {
+  padding: 25px;
+  background: #182a40;
+  border: 1px solid #35465d;
+  border-radius: 16px;
+}
+
+.map-heading,
+.route-stops-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.map-heading p,
+.route-stops-heading p {
+  margin-bottom: 8px;
+}
+
+.map-heading h2,
+.route-stops-heading h2 {
+  font-size: 23px;
+  margin: 0;
+}
+
+.map-heading > span,
+.route-stops-heading > span {
+  color: #aab8ca;
+  font-size: 12px;
+}
+
+.map-container iframe {
+  display: block;
+  border: none;
+  border-radius: 12px;
+}
+
+.open-maps-link {
+  display: inline-block;
+  margin-top: 18px;
+  color: #f0c878;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.open-maps-link:hover {
+  text-decoration: underline;
+}
+
+.route-stops-section {
+  margin-top: 40px;
+}
+
+.route-stops-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.route-stop-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px;
+  background: #182a40;
+  border: 1px solid #35465d;
+  border-radius: 13px;
+}
+
+.stop-number {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #f0d18e, #c99a4b);
+  color: #101b2b;
+  font-weight: bold;
+  border-radius: 50%;
+}
+
+.stop-info {
+  flex: 1;
+}
+
+.stop-info > span {
+  color: #d6ad60;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.stop-info h3 {
+  margin: 7px 0;
+  font-size: 17px;
+}
+
+.stop-info p {
+  margin: 0;
+  color: #b8c4d5;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.stop-pin {
+  font-size: 21px;
+}
+
+.map-tip {
+  display: flex;
+  gap: 17px;
+  margin-top: 35px;
+  padding: 23px;
+  background: #1b3048;
+  border: 1px solid #46566a;
+  border-radius: 14px;
+}
+
+.map-tip > span {
+  color: #f0c878;
+  font-size: 25px;
+}
+
+.map-tip h3 {
+  margin: 0 0 8px;
+}
+
+.map-tip p {
+  color: #b8c4d5;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.travel-map-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 35px;
+}
+
+.travel-map-actions button {
+  padding: 14px 23px;
+  border-radius: 9px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.map-back-button {
+  color: #f0c878;
+  background: transparent;
+  border: 1px solid #b28c4c;
+}
+
+.map-continue-button {
+  color: #101b2b;
+  background: linear-gradient(135deg, #f0d18e, #c99a4b);
+  border: none;
+}
+
+.travel-map-actions button:hover {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 650px) {
+  .travel-map-page {
+    padding: 35px 5%;
+  }
+
+  .travel-map-header h1 {
+    font-size: 28px;
+  }
+
+  .route-summary {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .route-connector {
+    transform: rotate(90deg);
+  }
+
+  .map-container {
+    padding: 15px;
+  }
+
+  .map-container iframe {
+    height: 330px;
+  }
+
+  .map-heading h2,
+  .route-stops-heading h2 {
+    font-size: 19px;
+  }
+
+  .travel-map-actions {
+    flex-direction: column;
+  }
+
+  .travel-map-actions button {
+    width: 100%;
+  }
+}

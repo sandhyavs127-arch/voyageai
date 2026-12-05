@@ -1,38 +1,16 @@
+# React + Vite
 
-# VoyageAI 🌍
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-### Multilingual Voice-First Autonomous Travel Concierge
+Currently, two official plugins are available:
 
-VoyageAI is a voice-native AI travel concierge that helps users plan, personalize, and manage travel experiences through natural conversations in their preferred language.
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## Problem Statement
-Travel planning involves multiple platforms, complex booking processes, language barriers, and time-consuming research.
+## React Compiler
 
-## Proposed Solution
-VoyageAI simplifies travel planning through a multilingual conversational AI assistant that understands user requests, researches travel options, and generates personalized itineraries.
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## Target Users
-- Non-English speakers
-- Elderly users
-- Solo travellers
-- Families and groups
-- People who prefer voice-based interaction
+## Expanding the ESLint configuration
 
-## Core Features
-- Voice-first interaction
-- Multilingual conversations
-- Intelligent travel planning
-- Dynamic itinerary generation
-- Budget optimization
-- Real-time travel research
-- Weather-aware recommendations
-- Travel companion assistance
-
-## AI Tools, Models and Libraries
-To be updated as development progresses.
-
-## Technology Stack
-To be finalized.
-
-## Project Status
-Under Development 🚀
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
