@@ -3,25 +3,28 @@ import React, { useEffect, useState } from "react";
 import "./SmartTravelArrangements.css";
 
 function getNumber(value) {
-  if (typeof value === "number") return value;
+  if (typeof value === "number") {
+    return Number.isFinite(value) ? value : 0;
+  }
 
   if (!value) return 0;
 
-  return Number(String(value).replace(/[₹,\s]/g, "")) || 0;
+  const parsed = Number(String(value).replace(/[₹,\s]/g, ""));
+  return Number.isFinite(parsed) ? parsed : 0;
 }
 
 function getDuration(value) {
   const match = String(value || "").match(/\d+/);
-  return match ? Number(match[0]) : 1;
+  return match ? Math.max(1, Number(match[0])) : 1;
 }
 
 function getTravellers(value) {
   const match = String(value || "").match(/\d+/);
-  return match ? Number(match[0]) : 1;
+  return match ? Math.max(1, Number(match[0])) : 1;
 }
 
 function formatPrice(amount) {
-  return `₹${Number(amount).toLocaleString("en-IN")}`;
+  return `₹${getNumber(amount).toLocaleString("en-IN")}`;
 }
 
 function SmartTravelArrangements({
@@ -45,33 +48,26 @@ function SmartTravelArrangements({
   const budget = getNumber(requirements.budget);
 
   const hotelPrice = selectedHotel
-    ? getNumber(
-        selectedHotel.pricePerNight ?? selectedHotel.price
-      )
+    ? getNumber(selectedHotel.pricePerNight ?? selectedHotel.price)
     : 0;
 
   const flightPrice = selectedFlight
-    ? getNumber(
-        selectedFlight.pricePerPerson ?? selectedFlight.price
-      )
+    ? getNumber(selectedFlight.pricePerPerson ?? selectedFlight.price)
     : 0;
 
   const hotelCost = hotelPrice * duration;
   const flightCost = flightPrice * travellers;
   const totalCost = hotelCost + flightCost;
-
   const remainingBudget = budget - totalCost;
 
   const hasValidPrices =
-    selectedHotel &&
-    selectedFlight &&
+    Boolean(selectedHotel) &&
+    Boolean(selectedFlight) &&
     hotelPrice > 0 &&
     flightPrice > 0;
 
   return (
     <div className="arrangements-page">
-
-      {/* HEADER */}
 
       <div className="arrangements-header">
         <p className="arrangements-label">
@@ -85,8 +81,6 @@ function SmartTravelArrangements({
           <strong>{destination}</strong>.
         </p>
       </div>
-
-      {/* TRIP SUMMARY */}
 
       <div className="arrangements-summary">
         <div>
@@ -115,21 +109,17 @@ function SmartTravelArrangements({
       {/* HOTEL SELECTION */}
 
       <section className="arrangement-section">
-
         <div className="section-heading">
           <div>
             <p>FIND YOUR STAY</p>
             <h2>Available Hotels</h2>
           </div>
 
-          <span className="best-tag">
-            HOTEL OPTIONS
-          </span>
+          <span className="best-tag">HOTEL OPTIONS</span>
         </div>
 
         {hotels.length > 0 ? (
           <div className="arrangement-options">
-
             {hotels.map((hotel, index) => {
               const name =
                 hotel.name || hotel.hotelName || "Hotel";
@@ -138,8 +128,7 @@ function SmartTravelArrangements({
                 hotel.pricePerNight ?? hotel.price
               );
 
-              const isSelected =
-                selectedHotel === hotel;
+              const isSelected = selectedHotel === hotel;
 
               return (
                 <article
@@ -152,11 +141,13 @@ function SmartTravelArrangements({
                     <img
                       src={hotel.image}
                       alt={name}
+                      onError={(event) => {
+                        event.currentTarget.style.display = "none";
+                      }}
                     />
                   )}
 
                   <div className="recommendation-content">
-
                     <span className="recommendation-type">
                       {hotel.type || hotel.category || "Accommodation"}
                     </span>
@@ -183,47 +174,40 @@ function SmartTravelArrangements({
 
                     <button
                       className="select-option-button"
+                      disabled={price <= 0}
                       onClick={() => setSelectedHotel(hotel)}
                     >
                       {isSelected ? "✓ Selected" : "Select Hotel"}
                     </button>
-
                   </div>
                 </article>
               );
             })}
-
           </div>
         ) : (
           <div className="arrangements-empty">
             <h3>No hotel data available</h3>
             <p>
-              Hotel options will appear here when hotel data
-              is received from the backend.
+              Hotel options could not be retrieved. Please try again later.
             </p>
           </div>
         )}
-
       </section>
 
       {/* FLIGHT SELECTION */}
 
       <section className="arrangement-section">
-
         <div className="section-heading">
           <div>
             <p>PLAN YOUR JOURNEY</p>
             <h2>Available Flights</h2>
           </div>
 
-          <span className="best-tag">
-            FLIGHT OPTIONS
-          </span>
+          <span className="best-tag">FLIGHT OPTIONS</span>
         </div>
 
         {flights.length > 0 ? (
           <div className="arrangement-options">
-
             {flights.map((flight, index) => {
               const name =
                 flight.airline ||
@@ -235,8 +219,7 @@ function SmartTravelArrangements({
                 flight.pricePerPerson ?? flight.price
               );
 
-              const isSelected =
-                selectedFlight === flight;
+              const isSelected = selectedFlight === flight;
 
               return (
                 <article
@@ -245,35 +228,28 @@ function SmartTravelArrangements({
                   }`}
                   key={flight.id || flight.flightId || index}
                 >
-
-                  <div className="transport-icon">
-                    ✈
-                  </div>
+                  <div className="transport-icon">✈</div>
 
                   <div className="transport-content">
-
                     <span>FLIGHT</span>
 
                     <h3>{name}</h3>
 
-                    <p>
-                      {flight.flightNumber || ""}
-                    </p>
+                    <p>{flight.flightNumber || "Flight details"}</p>
 
                     <div className="transport-details">
                       <span>
-                        {flight.departure || flight.departureTime || ""}
+                        {flight.departure || flight.departureTime || "—"}
                       </span>
 
                       <span>
-                        {flight.arrival || flight.arrivalTime || ""}
+                        {flight.arrival || flight.arrivalTime || "—"}
                       </span>
                     </div>
 
                     {flight.duration && (
                       <p>Duration: {flight.duration}</p>
                     )}
-
                   </div>
 
                   <div className="transport-price">
@@ -287,43 +263,36 @@ function SmartTravelArrangements({
 
                     <button
                       className="select-option-button"
+                      disabled={price <= 0}
                       onClick={() => setSelectedFlight(flight)}
                     >
                       {isSelected ? "✓ Selected" : "Select Flight"}
                     </button>
                   </div>
-
                 </article>
               );
             })}
-
           </div>
         ) : (
           <div className="arrangements-empty">
             <h3>No flight data available</h3>
             <p>
-              Flight options will appear here when flight data
-              is received from the backend.
+              Flight options could not be retrieved. Please try again later.
             </p>
           </div>
         )}
-
       </section>
 
       {/* BUDGET OVERVIEW */}
 
       <section className="budget-section">
-
-        <p className="arrangements-label">
-          YOUR TRIP COST
-        </p>
+        <p className="arrangements-label">YOUR TRIP COST</p>
 
         <h2>Budget Overview</h2>
 
         <div className="budget-breakdown">
-
           <div>
-            <span>Hotel Stay</span>
+            <span>Hotel Stay ({duration} nights)</span>
 
             <strong>
               {selectedHotel && hotelPrice > 0
@@ -333,7 +302,7 @@ function SmartTravelArrangements({
           </div>
 
           <div>
-            <span>Flight Tickets</span>
+            <span>Flight Tickets ({travellers} travellers)</span>
 
             <strong>
               {selectedFlight && flightPrice > 0
@@ -371,21 +340,15 @@ function SmartTravelArrangements({
               </strong>
             </div>
           )}
-
         </div>
 
         <p className="budget-disclaimer">
-          Costs are calculated using the selected hotel and
-          flight prices received from the available data.
+          Hotel cost is calculated per night and flight cost per traveller.
           Other expenses are not included.
         </p>
-
       </section>
 
-      {/* ACTION BUTTONS */}
-
       <div className="arrangements-actions">
-
         <button
           className="back-button"
           onClick={onBack}
@@ -398,8 +361,8 @@ function SmartTravelArrangements({
           disabled={!hasValidPrices}
           onClick={() =>
             onConfirm?.({
-              hotel: selectedHotel,
-              flight: selectedFlight,
+              selectedHotel,
+              selectedFlight,
               hotelCost,
               flightCost,
               totalCost,
@@ -409,9 +372,7 @@ function SmartTravelArrangements({
         >
           Confirm Arrangements →
         </button>
-
       </div>
-
     </div>
   );
 }
